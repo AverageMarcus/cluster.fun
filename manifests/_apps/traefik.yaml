@@ -38,6 +38,8 @@ spec:
     helm:
       version: v3
       values: |- # yaml
+        deployment:
+          replicas: 2
         ingressRoute:
           dashboard:
             enabled: false
