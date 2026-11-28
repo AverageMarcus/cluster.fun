@@ -84,16 +84,18 @@ data:
                   request_path: path
                   request_method: method
                   response_status: status
+                  http_user_agent: http_user_agent
+                  http_referrer: http_referrer
             - drop:
                 source: "request_path"
                 value:  "/healthz"
-            - drop:
-                source: "request_path"
-                value:  "/health"
             - labels:
                 request_host:
                 request_method:
                 response_status:
+                request_path:
+                http_user_agent:
+                http_referrer:
       kubernetes_sd_configs:
         - role: pod
       relabel_configs:
