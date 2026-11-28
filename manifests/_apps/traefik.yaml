@@ -51,7 +51,6 @@ spec:
         gateway:
           listeners:
             web:
-              port: 80
               namespacePolicy:
                 from: All
         accessLog:
