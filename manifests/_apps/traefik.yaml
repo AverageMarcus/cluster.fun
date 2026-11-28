@@ -1,0 +1,71 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: gateway-api
+  namespace: argocd
+  finalizers:
+  - resources-finalizer.argocd.argoproj.io
+spec:
+  project: cluster.fun
+  destination:
+    namespace: gateway-api
+    name: cluster-fun (v2)
+  source:
+    path: manifests/gateway-api
+    repoURL: "https://git.cluster.fun/AverageMarcus/cluster.fun.git"
+    targetRevision: HEAD
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: traefik
+  namespace: argocd
+  finalizers:
+  - resources-finalizer.argocd.argoproj.io
+spec:
+  project: cluster.fun
+  destination:
+    namespace: kube-system
+    name: cluster-fun (v2)
+  source:
+    repoURL: 'https://traefik.github.io/charts'
+    targetRevision: 43.0.0
+    chart: traefik
+    helm:
+      version: v3
+      values: |- # yaml
+        ingressRoute:
+          dashboard:
+            enabled: false
+        providers:
+          kubernetesGateway:
+            enabled: true
+          kubernetesIngressNGINX:
+            enabled: true
+            watchIngressWithoutClass: true
+            allowSnippetAnnotations: true
+        gateway:
+          listeners:
+            web:
+              port: 80
+              namespacePolicy:
+                from: All
+        accessLog:
+          enabled: true
+          format: json
+          fields:
+            headers:
+              names:
+                User-Agent: keep
+                X-Forwarded-For: keep
+                X-Real-IP: keep
+            defaultMode: keep
+          fieldsMode:
+            headers:
+              all: keep
+  syncPolicy:
+    automated: {}
