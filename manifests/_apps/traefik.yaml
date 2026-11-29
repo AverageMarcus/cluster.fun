@@ -55,6 +55,10 @@ spec:
             web:
               namespacePolicy:
                 from: All
+        log:
+          format: json
+          level: INFO
+          noColor: true
         accessLog:
           enabled: true
           format: json
