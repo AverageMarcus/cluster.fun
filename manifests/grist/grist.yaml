@@ -75,7 +75,7 @@ spec:
       priorityClassName: critical
       containers:
         - name: grist
-          image: gristlabs/grist-oss:1.7.22@sha256:40d2c0ce0c29b2aa1ec1dcf9652ec26a13a8f2b4b44116733bcede428afd27dc
+          image: gristlabs/grist-oss:1.7.23@sha256:42f456ed506b11a3cd32e8557af260c7627bfeae533a5cca7e8bf9049b4fba3a
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
