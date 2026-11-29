@@ -455,7 +455,7 @@ metadata:
 spec:
   minReadySeconds: 0
   revisionHistoryLimit: 10
-  replicas: 2
+  replicas: 0
   selector:
     matchLabels:
       app.kubernetes.io/component: controller
