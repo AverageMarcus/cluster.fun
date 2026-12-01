@@ -40,14 +40,6 @@ spec:
       values: |- # yaml
         deployment:
           replicas: 2
-        global:
-          headers:
-            customResponseHeaders:
-              Access-Control-Allow-Origin: "*"
-              Access-Control-Allow-Methods: "GET, POST, PUT, PATCH, DELETE, OPTIONS"
-              Access-Control-Allow-Headers: "*"
-              Access-Control-Max-Age: "3600"
-              Access-Control-Allow-Credentials: "true"
         ingressRoute:
           dashboard:
             enabled: false
