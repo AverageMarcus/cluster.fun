@@ -50,6 +50,10 @@ spec:
             enabled: true
             watchIngressWithoutClass: true
             allowSnippetAnnotations: true
+        entryPoints:
+          websecure:
+            http:
+              sanitizePath: false
         gateway:
           listeners:
             web:
