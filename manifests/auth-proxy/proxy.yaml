@@ -46,7 +46,7 @@ spec:
           - 100.100.100.100
       containers:
       - name: proxy
-        image: rg.fr-par.scw.cloud/averagemarcus/proxy:latest@sha256:2a401eec859bf665e75bbb737b3b1709cd1fa74576e4ba8c7daeb63d8b3e8d51
+        image: rg.fr-par.scw.cloud/averagemarcus-private/tailscale-proxy:latest
         imagePullPolicy: Always
         env:
         - name: PROXY_DESTINATION
