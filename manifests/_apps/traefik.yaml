@@ -50,7 +50,7 @@ spec:
             enabled: true
             watchIngressWithoutClass: true
             allowSnippetAnnotations: true
-        entryPoints:
+        ports:
           websecure:
             http:
               sanitizePath: false
