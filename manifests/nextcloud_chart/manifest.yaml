@@ -206,7 +206,7 @@ spec:
       priorityClassName: critical
       containers:
       - name: nextcloud
-        image: "nextcloud:35.0.3-apache@sha256:8b59ac6b521409e84ae084429f1cc9e4b381aa39d836ac38f7a03e9fb913fd9f"
+        image: "nextcloud:35.0.4-apache@sha256:44580008a8e335bcaff0d0c4342e011389576b84c8593d01c1f335c158520447"
         imagePullPolicy: IfNotPresent
         env:
         - name: SQLITE_DATABASE
@@ -340,7 +340,7 @@ spec:
           mountPath: /var/www/html/config/smtp.config.php
           subPath: smtp.config.php
       - name: cron
-        image: "nextcloud:35.0.3-apache@sha256:8b59ac6b521409e84ae084429f1cc9e4b381aa39d836ac38f7a03e9fb913fd9f"
+        image: "nextcloud:35.0.4-apache@sha256:44580008a8e335bcaff0d0c4342e011389576b84c8593d01c1f335c158520447"
         imagePullPolicy: IfNotPresent
         command:
           - /cron.sh
