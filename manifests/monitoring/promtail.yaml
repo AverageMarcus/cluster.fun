@@ -96,6 +96,26 @@ data:
                 request_path:
                 http_user_agent:
                 http_referrer:
+
+        - match:
+            selector: '{app="traefik"}'
+            stages:
+            - json:
+                expressions:
+                  request_host: "RequestHost"
+                  request_path: "RequestPath"
+                  request_method: "RequestMethod"
+                  response_status: "OriginStatus"
+                  http_referrer: "RequestReferer"
+                  http_user_agent: '"request_User-Agent"'
+            - labels:
+                request_host:
+                request_path:
+                response_status:
+                http_user_agent:
+                request_method:
+                http_referrer:
+
       kubernetes_sd_configs:
         - role: pod
       relabel_configs:
