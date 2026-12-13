@@ -78,7 +78,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: metrics
-          image: ghcr.io/jmcgrath207/k8s-ephemeral-storage-metrics:1.22.0@sha256:533d625802e81599d4adea12a03791cb2c97ad74ba89ecee5745b159777c3ea3
+          image: ghcr.io/jmcgrath207/k8s-ephemeral-storage-metrics:1.22.1@sha256:ca3f1cc259cd762e2afde0fef4f65a02d1a51ecc33806a44a75cdbfc64aa5c2c
           imagePullPolicy: IfNotPresent
           ports:
             - name: metrics
