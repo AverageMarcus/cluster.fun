@@ -29,7 +29,7 @@ spec:
     spec:
       containers:
       - name: web
-        image: rg.fr-par.scw.cloud/averagemarcus/marcusnoble:latest@sha256:cae29e9020fd902d25eda026d80125bc191413efe16cb59ad9e65c6fc242b483
+        image: rg.fr-par.scw.cloud/averagemarcus/marcusnoble:latest@sha256:6d4311e32ab542d47609fbd51192eb5b058e4a9fe7bfb98d449e7aa1600fd6ac
         imagePullPolicy: Always
         ports:
         - containerPort: 8080
