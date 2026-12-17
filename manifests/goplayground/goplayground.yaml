@@ -29,7 +29,7 @@ spec:
     spec:
       containers:
       - name: web
-        image: x1unix/go-playground:3.0.0@sha256:4c4a9bcbc0413faaacc8eb0a425922858a55b73ab03f5359082217d5b93cc000
+        image: x1unix/go-playground:3.1.0@sha256:e0bddf854b8c5d1ebf0f3a35dd613419772c5935c61e5b8ccb7db28ffafe15c8
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 8000
