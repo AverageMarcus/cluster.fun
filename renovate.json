@@ -1,7 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "dependencyDashboard": true,
-  "platformAutomerge": true,
+  "platformAutomerge": false,
   "branchConcurrentLimit": 0,
   "prConcurrentLimit": 0,
   "prHourlyLimit": 0,
@@ -30,6 +30,10 @@
     {
       "matchCurrentValue": "/(latest|full)/",
       "pinDigests": false
+    },
+    {
+      "matchUpdateTypes": ["digest"],
+      "automerge": true
     }
   ]
 }
