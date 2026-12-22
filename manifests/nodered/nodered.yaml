@@ -57,7 +57,7 @@ spec:
           - name: data
             mountPath: /data
       - name: update-native-modules
-        image: nodered/node-red:4.1.19-18@sha256:880e589f9e3418964bdcfefc234c9feb657e20484c007632e30cc41a7daa6814
+        image: nodered/node-red:4.1.20-18@sha256:ed61608720260bcb1228fb2a436117acee7136d0bc64864dedb5ed14f767fab0
         imagePullPolicy: IfNotPresent
         command:
           - bash
@@ -73,7 +73,7 @@ spec:
             mountPath: /data
       containers:
       - name: web
-        image: nodered/node-red:4.1.19-18@sha256:880e589f9e3418964bdcfefc234c9feb657e20484c007632e30cc41a7daa6814
+        image: nodered/node-red:4.1.20-18@sha256:ed61608720260bcb1228fb2a436117acee7136d0bc64864dedb5ed14f767fab0
         imagePullPolicy: Always
         ports:
         - containerPort: 1880
