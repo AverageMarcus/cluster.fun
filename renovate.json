@@ -33,7 +33,25 @@
     },
     {
       "matchUpdateTypes": ["digest"],
-      "automerge": true
+      "platformAutomerge": true
+    },
+    {
+      "packageNames": [
+        "victoriametrics/vmalert",
+        "victoriametrics/vmagent",
+        "victoriametrics/vminsert",
+        "victoriametrics/vmselect",
+        "victoriametrics/vmstorage",
+        "x1unix/go-playground",
+        "ghcr.io/jmcgrath207/k8s-ephemeral-storage-metrics",
+        "ghcr.io/miniflux/miniflux",
+        "prom/node-exporter",
+        "ghcr.io/google/cadvisor",
+        "mauriceboe/trek",
+        "quay.io/oauth2-proxy/oauth2-proxy"
+      ],
+      "matchUpdateTypes": ["digest", "patch"],
+      "platformAutomerge": true
     }
   ]
 }
