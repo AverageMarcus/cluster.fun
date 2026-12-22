@@ -33,7 +33,8 @@
     },
     {
       "matchUpdateTypes": ["digest"],
-      "platformAutomerge": true
+      "platformAutomerge": true,
+      "automerge": true
     },
     {
       "packageNames": [
@@ -51,7 +52,8 @@
         "quay.io/oauth2-proxy/oauth2-proxy"
       ],
       "matchUpdateTypes": ["digest", "patch"],
-      "platformAutomerge": true
+      "platformAutomerge": true,
+      "automerge": true
     }
   ]
 }
