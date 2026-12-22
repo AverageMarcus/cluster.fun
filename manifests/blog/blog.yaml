@@ -38,7 +38,7 @@ spec:
                 topologyKey: kubernetes.io/hostname
       containers:
       - name: web
-        image: rg.fr-par.scw.cloud/averagemarcus/blog:latest@sha256:a458ef13c9954f080f1cd29dba7cd05be1f4b5aba4fd3e30461e42174758eb45
+        image: rg.fr-par.scw.cloud/averagemarcus/blog:latest@sha256:51b1e269f34563231fbdb1859c6303a71004deb7e7d29208fe67ba10e3338917
         imagePullPolicy: Always
         ports:
         - containerPort: 8000
