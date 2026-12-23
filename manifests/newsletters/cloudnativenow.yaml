@@ -183,7 +183,6 @@ spec:
     - hosts:
         - cloudnative.now
         - www.cloudnative.now
-        - cloudnativenow.cluster.fun # temp during migration
       secretName: cloudnative-now-tls
   rules:
     - host: cloudnative.now
@@ -206,6 +205,26 @@ spec:
                 name: cloudnative-now
                 port:
                   name: http
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: cloudnative-now-cluster-fun
+  namespace: newsletters
+  labels:
+    app.kubernetes.io/name: ghost
+    app.kubernetes.io/instance: cloudnative-now
+    app.kubernetes.io/part-of: cloudnative-now
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - cloudnativenow.cluster.fun # temp during migration
+      secretName: cloudnative-now-cluster-fun-tls
+  rules:
     - host: cloudnativenow.cluster.fun # temp during migration
       http:
         paths:
