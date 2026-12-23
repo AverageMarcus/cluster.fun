@@ -39,6 +39,9 @@ data:
   mail__options__port: "465"
   mail__options__secure: "true"
 
+  logging__level: "debug"
+  logging__transports: "["stdout"]"
+
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
