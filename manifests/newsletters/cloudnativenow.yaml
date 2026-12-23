@@ -38,6 +38,17 @@ data:
   mail__options__host: smtp.eu.mailgun.org
   mail__options__port: "465"
   mail__options__secure: "true"
+
+  storage__active: "S3Storage"
+  storage__media__adapter: "S3Storage"
+  storage__media__staticFileURLPrefix: "content/media"
+  storage__files__adapter: "S3Storage"
+  storage__files__staticFileURLPrefix: "content/files"
+  storage__image__adapter: "S3Storage"
+  storage__image__staticFileURLPrefix: "content/image"
+  storage__S3Storage__bucket: "cloudnative.now"
+  storage__S3Storage__region: "fr-par"
+
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
