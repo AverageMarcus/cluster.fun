@@ -1,0 +1,279 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cloudnative-now-backup-creds
+  namespace: newsletters
+  annotations:
+    kube-1password: lpvsm6jyp53uux4r7g46jnvbny
+    kube-1password/vault: Kubernetes
+    kube-1password/secret-text-parse: "true"
+  labels:
+    app.kubernetes.io/name: ghost
+    app.kubernetes.io/instance: cloudnative-now
+    app.kubernetes.io/component: backup
+    app.kubernetes.io/part-of: cloudnative-now
+type: Opaque
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: cloudnative-now-backup
+  namespace: newsletters
+  labels:
+    app.kubernetes.io/name: ghost
+    app.kubernetes.io/instance: cloudnative-now
+    app.kubernetes.io/component: backup
+    app.kubernetes.io/part-of: cloudnative-now
+spec:
+  schedule: "0 */12 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+          - name: backup-database
+            image: alpine:3
+            imagePullPolicy: IfNotPresent
+            env:
+              - name: DB_PASSWORD
+                valueFrom:
+                  secretKeyRef:
+                    name: cloudnative-now
+                    key: database__connection__password
+              - name: DB_USER
+                valueFrom:
+                  secretKeyRef:
+                    name: cloudnative-now
+                    key: database__connection__user
+              - name: DB_HOST
+                valueFrom:
+                  secretKeyRef:
+                    name: cloudnative-now
+                    key: database__connection__host
+              - name: DB_PORT
+                valueFrom:
+                  secretKeyRef:
+                    name: cloudnative-now
+                    key: database__connection__port
+              - name: AWS_ACCESS_KEY_ID
+                valueFrom:
+                  secretKeyRef:
+                    name: cloudnative-now-backup-creds
+                    key: access-key-id
+              - name: AWS_SECRET_ACCESS_KEY
+                valueFrom:
+                  secretKeyRef:
+                    name: cloudnative-now-backup-creds
+                    key: secret-access-key
+              - name: AWS_DEFAULT_REGION
+                valueFrom:
+                  secretKeyRef:
+                    name: cloudnative-now-backup-creds
+                    key: region
+              - name: AWS_HOST
+                valueFrom:
+                  secretKeyRef:
+                    name: cloudnative-now-backup-creds
+                    key: host
+              - name: AWS_BUCKET_NAME
+                valueFrom:
+                  secretKeyRef:
+                    name: cloudnative-now-backup-creds
+                    key: name
+              - name: DAYS_TO_KEEP
+                value: "30"
+            command:
+            - /bin/sh
+            - -c
+            - |
+              set -e
+
+              apk add mysql-client s3cmd coreutils 1>/dev/null
+
+              FILENAME="$(date +"%Y%m%d%H%M")"
+              echo "Backing up database as ${FILENAME}.sql"
+              mysqldump \
+                --host=${DB_HOST} \
+                --port=${DB_PORT} \
+                --user=${DB_USER} \
+                --password=${DB_PASSWORD} \
+                --databases ghost \
+                --skip-ssl \
+                --lock-tables=false \
+                > ${FILENAME}.sql
+
+              S3CMD="s3cmd \
+                --access_key=${AWS_ACCESS_KEY_ID} \
+                --secret_key=${AWS_SECRET_ACCESS_KEY} \
+                --host=https://${AWS_HOST} \
+                --host-bucket=s3://${AWS_BUCKET_NAME}"
+
+              echo "SQL backup file created, uploading to object store..."
+              $S3CMD put ${FILENAME}.sql s3://${AWS_BUCKET_NAME}/database/
+
+              echo "Clearing old backups..."
+              $S3CMD ls s3://${AWS_BUCKET_NAME}/database/ | grep " DIR " -v | while read -r line;
+              do
+                createDate=`echo $line|awk {'print $1" "$2'}`
+                createDate=$(date -d "$createDate" "+%s")
+                olderThan=$(date -d "${DAYS_TO_KEEP} days ago" "+%s")
+                if [[ $createDate -le $olderThan ]];
+                  then
+                    fileName=`echo $line|awk {'print $4'}`
+                    if [ $fileName != "" ]
+                      then
+                        printf 'Deleting "%s"\n' $fileName
+                        $S3CMD  del "$fileName"
+                    fi
+                fi
+              done;
+              echo "Done!"
+
+---
+
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: cloudnative-now-backup-content
+  namespace: newsletters
+  labels:
+    app.kubernetes.io/name: ghost
+    app.kubernetes.io/instance: cloudnative-now
+    app.kubernetes.io/component: backup
+    app.kubernetes.io/part-of: cloudnative-now
+
+---
+
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: cloudnative-now-backup-content
+  namespace: newsletters
+  labels:
+    app.kubernetes.io/name: ghost
+    app.kubernetes.io/instance: cloudnative-now
+    app.kubernetes.io/component: backup
+    app.kubernetes.io/part-of: cloudnative-now
+rules:
+- apiGroups: [""]
+  resources: ["pods"]
+  verbs: ["get", "list"]
+- apiGroups: [""]
+  resources: ["pods/exec"]
+  verbs: ["create"]
+---
+
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: cloudnative-now-backup-content
+  namespace: newsletters
+  labels:
+    app.kubernetes.io/name: ghost
+    app.kubernetes.io/instance: cloudnative-now
+    app.kubernetes.io/component: backup
+    app.kubernetes.io/part-of: cloudnative-now
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: cloudnative-now-backup-content
+subjects:
+- kind: ServiceAccount
+  name: cloudnative-now-backup-content
+  namespace: newsletters
+
+---
+
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: cloudnative-now-backup-content
+  namespace: newsletters
+  labels:
+    app.kubernetes.io/name: ghost
+    app.kubernetes.io/instance: cloudnative-now
+    app.kubernetes.io/component: backup
+    app.kubernetes.io/part-of: cloudnative-now
+spec:
+  schedule: "12 */1 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          serviceAccountName: cloudnative-now-backup-content
+          restartPolicy: OnFailure
+          containers:
+          - name: backup-content
+            image: alpine:3
+            imagePullPolicy: IfNotPresent
+            env:
+              - name: AWS_ACCESS_KEY_ID
+                valueFrom:
+                  secretKeyRef:
+                    name: cloudnative-now-backup-creds
+                    key: access-key-id
+              - name: AWS_SECRET_ACCESS_KEY
+                valueFrom:
+                  secretKeyRef:
+                    name: cloudnative-now-backup-creds
+                    key: secret-access-key
+              - name: AWS_DEFAULT_REGION
+                valueFrom:
+                  secretKeyRef:
+                    name: cloudnative-now-backup-creds
+                    key: region
+              - name: AWS_HOST
+                valueFrom:
+                  secretKeyRef:
+                    name: cloudnative-now-backup-creds
+                    key: host
+              - name: AWS_BUCKET_NAME
+                valueFrom:
+                  secretKeyRef:
+                    name: cloudnative-now-backup-creds
+                    key: name
+              - name: DAYS_TO_KEEP
+                value: "14"
+            command:
+            - /bin/sh
+            - -c
+            - |
+              set -e
+
+              apk add kubectl s3cmd 1>/dev/null
+
+              mkdir -p /data
+              cd /data
+              POD_NAME=$(kubectl get pods -n newsletters -l app.kubernetes.io/name=ghost -l app.kubernetes.io/instance=cloudnative-now -o jsonpath='{.items[0].metadata.name}')
+              echo "Copying content from Ghost pod ${POD_NAME}..."
+              kubectl exec -n newsletters ${POD_NAME} -- \
+                tar cf - --exclude='logs' --exclude='themes' /var/lib/ghost/content > cloudnative-now-backup-$(date +%Y%m%d).tar.gz
+
+              S3CMD="s3cmd \
+                --access_key=${AWS_ACCESS_KEY_ID} \
+                --secret_key=${AWS_SECRET_ACCESS_KEY} \
+                --host=https://${AWS_HOST} \
+                --host-bucket=s3://${AWS_BUCKET_NAME}"
+
+              echo "Content copied, uploading to object store..."
+              $S3CMD put cloudnative-now-backup-$(date +%Y%m%d).tar.gz s3://${AWS_BUCKET_NAME}/content/
+              echo "Done"
+
+              echo "Clearing old backups..."
+              $S3CMD ls s3://${AWS_BUCKET_NAME}/content/ | grep " DIR " -v | while read -r line;
+              do
+                createDate=`echo $line|awk {'print $1" "$2'}`
+                createDate=$(date -d "$createDate" "+%s")
+                olderThan=$(date -d "${DAYS_TO_KEEP} days ago" "+%s")
+                if [[ $createDate -le $olderThan ]];
+                  then
+                    fileName=`echo $line|awk {'print $4'}`
+                    if [ $fileName != "" ]
+                      then
+                        printf 'Deleting "%s"\n' $fileName
+                        $S3CMD  del "$fileName"
+                    fi
+                fi
+              done;
+              echo "Done!"
