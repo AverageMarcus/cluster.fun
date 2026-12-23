@@ -48,7 +48,7 @@ data:
   storage__image__staticFileURLPrefix: "content/image"
   storage__S3Storage__bucket: "cloudnative.now"
   storage__S3Storage__region: "fr-par"
-  storage__S3Storage__endpoint: "cloudnative.now.s3.fr-par.scw.cloud"
+  storage__S3Storage__endpoint: "s3.fr-par.scw.cloud"
   storage__S3Storage__cdnUrl: "https://cloudnativenow.cluster.fun"
   storage__S3Storage__multipartUploadThresholdBytes: "52428800"
   storage__S3Storage__multipartChunkSizeBytes: "10485760"
