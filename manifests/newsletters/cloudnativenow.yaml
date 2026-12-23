@@ -39,16 +39,23 @@ data:
   mail__options__port: "465"
   mail__options__secure: "true"
 
-  storage__active: object-store
-  storage__files__adapter: object-store
-  storage__media__adapter: object-store
-  storage__objectStore__endpoint: "https://s3.fr-par.scw.cloud"
-  storage__objectStore__region: "fr-par"
-  storage__objectStore__useSSL: "true"
-  storage__objectStore__bucket: "cloudnative.now"
-  storage__objectStore__staticFileURLPrefix: "content/images/"
-  storage__objectStore__storagePath: "content/images/"
-
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: cloudnative-now-content
+  namespace: newsletters
+  labels:
+    app.kubernetes.io/name: ghost
+    app.kubernetes.io/instance: cloudnative-now
+    app.kubernetes.io/part-of: cloudnative-now
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+  storageClassName: sbs-default-retain
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -60,7 +67,9 @@ metadata:
     app.kubernetes.io/instance: cloudnative-now
     app.kubernetes.io/part-of: cloudnative-now
 spec:
-  replicas: 2
+  replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app.kubernetes.io/name: ghost
@@ -83,15 +92,6 @@ spec:
           volumeMounts:
             - name: themes
               mountPath: /var/lib/ghost/content/themes
-        - name: storage-adapter-install
-          image: ghcr.io/averagemarcus/ghost-object-store-storage-adapter:v1.0.1
-          imagePullPolicy: IfNotPresent
-          env:
-            - name: DEST
-              value: /var/lib/ghost/content/adapters/storage/object-store
-          volumeMounts:
-            - name: storage-adapter
-              mountPath: /var/lib/ghost/content/adapters/storage/object-store
       containers:
         - name: ghost
           image: ghost:6.85.0-alpine
@@ -133,15 +133,16 @@ spec:
             initialDelaySeconds: 30
             periodSeconds: 10
           volumeMounts:
+            - name: content
+              mountPath: /var/lib/ghost/content
             - name: themes
               mountPath: /var/lib/ghost/content/themes
-            - name: storage-adapter
-              mountPath: /var/lib/ghost/content/adapters/storage/object-store
       volumes:
         - name: themes
           emptyDir: {}
-        - name: storage-adapter
-          emptyDir: {}
+        - name: content
+          persistentVolumeClaim:
+            claimName: cloudnative-now-content
 ---
 apiVersion: v1
 kind: Service
