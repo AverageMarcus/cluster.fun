@@ -114,18 +114,24 @@ spec:
             limits:
               cpu: 375m
               memory: 1024Mi
+          startupProbe:
+            httpGet:
+              path: /ghost/api/admin/site/
+              port: http
+            failureThreshold: 30
+            periodSeconds: 10
           livenessProbe:
             httpGet:
               path: /ghost/api/admin/site/
               port: http
             initialDelaySeconds: 30
-            periodSeconds: 5
+            periodSeconds: 10
           readinessProbe:
             httpGet:
               path: /ghost/api/admin/site/
               port: http
             initialDelaySeconds: 30
-            periodSeconds: 5
+            periodSeconds: 10
           volumeMounts:
             - name: themes
               mountPath: /var/lib/ghost/content/themes
