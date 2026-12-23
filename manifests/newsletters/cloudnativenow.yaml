@@ -50,23 +50,6 @@ data:
   storage__objectStore__storagePath: "content/images/"
 
 ---
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: cloudnative-now-content
-  namespace: newsletters
-  labels:
-    app.kubernetes.io/name: ghost
-    app.kubernetes.io/instance: cloudnative-now
-    app.kubernetes.io/part-of: cloudnative-now
-spec:
-  accessModes:
-    - ReadWriteOnce
-  resources:
-    requests:
-      storage: 5Gi
-  storageClassName: sbs-default-retain
----
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -77,9 +60,7 @@ metadata:
     app.kubernetes.io/instance: cloudnative-now
     app.kubernetes.io/part-of: cloudnative-now
 spec:
-  replicas: 1
-  strategy:
-    type: Recreate
+  replicas: 2
   selector:
     matchLabels:
       app.kubernetes.io/name: ghost
@@ -103,7 +84,7 @@ spec:
             - name: themes
               mountPath: /var/lib/ghost/content/themes
         - name: storage-adapter-install
-          image: ghcr.io/averagemarcus/ghost-object-store-storage-adapter:v1.0.0
+          image: ghcr.io/averagemarcus/ghost-object-store-storage-adapter:v1.0.1
           imagePullPolicy: IfNotPresent
           env:
             - name: DEST
@@ -143,9 +124,6 @@ spec:
           emptyDir: {}
         - name: storage-adapter
           emptyDir: {}
-        - name: content
-          persistentVolumeClaim:
-            claimName: cloudnative-now-content
 ---
 apiVersion: v1
 kind: Service
