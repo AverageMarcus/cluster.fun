@@ -141,7 +141,11 @@ spec:
               mountPath: /var/lib/ghost/content
             - name: themes
               mountPath: /var/lib/ghost/content/themes
+            - name: tmp
+              mountPath: /tmp
       volumes:
+        - name: tmp
+          emptyDir: {}
         - name: themes
           emptyDir: {}
         - name: content
