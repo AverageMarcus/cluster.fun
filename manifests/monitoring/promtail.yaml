@@ -106,7 +106,7 @@ data:
                   request_path: "RequestPath"
                   request_method: "RequestMethod"
                   response_status: "OriginStatus"
-                  http_referrer: "RequestReferer"
+                  http_referrer: "request_Referer"
                   http_user_agent: '"request_User-Agent"'
             - labels:
                 request_host:

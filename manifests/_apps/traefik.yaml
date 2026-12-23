@@ -72,6 +72,7 @@ spec:
                 User-Agent: keep
                 X-Forwarded-For: keep
                 X-Real-IP: keep
+                Referer: keep
             defaultMode: keep
           fieldsMode:
             headers:
