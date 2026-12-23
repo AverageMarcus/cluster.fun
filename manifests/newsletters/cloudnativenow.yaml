@@ -65,7 +65,7 @@ metadata:
     app.kubernetes.io/instance: cloudnative-now
     app.kubernetes.io/part-of: cloudnative-now
 spec:
-  replicas: 0
+  replicas: 1
   strategy:
     type: Recreate
   selector:
