@@ -98,7 +98,7 @@ spec:
                 --port=${DB_PORT} \
                 --user=${DB_USER} \
                 --password=${DB_PASSWORD} \
-                --databases ghost \
+                --databases ${DB_NAME} \
                 --skip-ssl \
                 --lock-tables=false \
                 > ${FILENAME}.sql
