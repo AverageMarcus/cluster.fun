@@ -118,13 +118,13 @@ spec:
             httpGet:
               path: /ghost/api/admin/site/
               port: http
-            initialDelaySeconds: 10
+            initialDelaySeconds: 30
             periodSeconds: 5
           readinessProbe:
             httpGet:
               path: /ghost/api/admin/site/
               port: http
-            initialDelaySeconds: 10
+            initialDelaySeconds: 30
             periodSeconds: 5
           volumeMounts:
             - name: themes
