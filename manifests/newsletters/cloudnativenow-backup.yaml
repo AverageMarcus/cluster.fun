@@ -56,6 +56,11 @@ spec:
                   secretKeyRef:
                     name: cloudnative-now
                     key: database__connection__port
+              - name: DB_NAME
+                valueFrom:
+                  secretKeyRef:
+                    name: cloudnative-now
+                    key: database__connection__database
               - name: AWS_ACCESS_KEY_ID
                 valueFrom:
                   secretKeyRef:
