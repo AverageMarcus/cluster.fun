@@ -47,6 +47,7 @@ data:
   storage__objectStore__useSSL: "true"
   storage__objectStore__bucket: "cloudnative.now"
   storage__objectStore__staticFileURLPrefix: "content/images/"
+  storage__objectStore__storagePath: "content/images/"
 
 ---
 apiVersion: v1
