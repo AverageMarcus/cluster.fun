@@ -47,15 +47,15 @@ data:
   storage__S3Storage__bucket: "cloudnative.now"
   storage__S3Storage__region: "fr-par"
   storage__S3Storage__endpoint: "https://s3.fr-par.scw.cloud"
-  storage__S3Storage__cdnUrl: "https://cloudnativenow.cluster.fun"
+  storage__S3Storage__cdnUrl: "https://cloudnative.now.s3.fr-par.scw.cloud"
   storage__S3Storage__multipartUploadThresholdBytes: "52428800"
   storage__S3Storage__multipartChunkSizeBytes: "10485760"
   storage__S3Storage__staticFileURLPrefix: "content/images"
 
 
-  urls__image: "https://cloudnativenow.cluster.fun/content/images"
-  urls__media: "https://cloudnativenow.cluster.fun/content/media"
-  urls__files: "https://cloudnativenow.cluster.fun/content/files"
+  urls__image: "https://cloudnative.now.s3.fr-par.scw.cloud/content/images"
+  urls__media: "https://cloudnative.now.s3.fr-par.scw.cloud/content/media"
+  urls__files: "https://cloudnative.now.s3.fr-par.scw.cloud/content/files"
 
 
 ---
