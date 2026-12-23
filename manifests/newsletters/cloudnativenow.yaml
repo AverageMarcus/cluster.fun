@@ -120,18 +120,6 @@ spec:
               port: http
             failureThreshold: 30
             periodSeconds: 10
-          livenessProbe:
-            httpGet:
-              path: /ghost/api/admin/site/
-              port: http
-            initialDelaySeconds: 30
-            periodSeconds: 10
-          readinessProbe:
-            httpGet:
-              path: /ghost/api/admin/site/
-              port: http
-            initialDelaySeconds: 30
-            periodSeconds: 10
           volumeMounts:
             - name: content
               mountPath: /var/lib/ghost/content
