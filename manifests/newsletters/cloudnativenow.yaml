@@ -23,8 +23,7 @@ metadata:
     app.kubernetes.io/instance: cloudnative-now
     app.kubernetes.io/part-of: cloudnative-now
 data:
-  # url: "https://cloudnative.now"
-  url: "https://cloudnativenow.cluster.fun" # temp during migration
+  url: "https://cloudnative.now"
 
   privacy__useUpdateCheck: "false"
   privacy__useGravatar: "false"
@@ -205,38 +204,6 @@ spec:
                 port:
                   name: http
     - host: www.cloudnative.now
-      http:
-        paths:
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: cloudnative-now
-                port:
-                  name: http
----
-apiVersion: networking.k8s.io/v1
-kind: Ingress
-metadata:
-  name: cloudnative-now-cluster-fun
-  namespace: newsletters
-  labels:
-    app.kubernetes.io/name: ghost
-    app.kubernetes.io/instance: cloudnative-now
-    app.kubernetes.io/part-of: cloudnative-now
-  annotations:
-    cert-manager.io/cluster-issuer: letsencrypt
-    nginx.ingress.kubernetes.io/ssl-redirect: "true"
-    nginx.ingress.kubernetes.io/proxy-body-size: 25m
-    nginx.ingress.kubernetes.io/client-body-buffer-size: 25m
-spec:
-  ingressClassName: nginx
-  tls:
-    - hosts:
-        - cloudnativenow.cluster.fun # temp during migration
-      secretName: cloudnative-now-cluster-fun-tls
-  rules:
-    - host: cloudnativenow.cluster.fun # temp during migration
       http:
         paths:
           - path: /
