@@ -246,7 +246,7 @@ spec:
             - |
               set -e
 
-              apk add kubectl s3cmd 1>/dev/null
+              apk add kubectl s3cmd coreutils 1>/dev/null
 
               mkdir -p /data
               cd /data
