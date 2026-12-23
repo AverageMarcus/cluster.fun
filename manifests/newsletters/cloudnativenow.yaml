@@ -168,7 +168,7 @@ spec:
             pathType: Prefix
             backend:
               service:
-                cloudnative-now
+                name: cloudnative-now
                 port:
                   name: http
     - host: www.cloudnative.now
@@ -178,7 +178,7 @@ spec:
             pathType: Prefix
             backend:
               service:
-                cloudnative-now
+                name: cloudnative-now
                 port:
                   name: http
     - host: cloudnativenow.cluster.fun # temp during migration
@@ -188,6 +188,6 @@ spec:
             pathType: Prefix
             backend:
               service:
-                cloudnative-now
+                name: cloudnative-now
                 port:
                   name: http
