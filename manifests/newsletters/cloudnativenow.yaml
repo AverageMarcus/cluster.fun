@@ -118,7 +118,7 @@ spec:
       volumes:
         - name: content
           persistentVolumeClaim:
-            claimName: ghost-content
+            claimName: cloudnative-now-content
 ---
 apiVersion: v1
 kind: Service
