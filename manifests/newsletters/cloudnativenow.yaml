@@ -52,12 +52,6 @@ data:
   storage__S3Storage__multipartChunkSizeBytes: "10485760"
   storage__S3Storage__staticFileURLPrefix: "content/images"
 
-
-  urls__image: "https://cloudnative.now.s3.fr-par.scw.cloud/content/images"
-  urls__media: "https://cloudnative.now.s3.fr-par.scw.cloud/content/media"
-  urls__files: "https://cloudnative.now.s3.fr-par.scw.cloud/content/files"
-
-
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
