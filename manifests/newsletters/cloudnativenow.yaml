@@ -23,7 +23,8 @@ metadata:
     app.kubernetes.io/instance: cloudnative-now
     app.kubernetes.io/part-of: cloudnative-now
 data:
-  url: "https://cloudnative.now"
+  # url: "https://cloudnative.now"
+  url: "https://cloudnativenow.cluster.fun" # temp during migration
 
   privacy__useUpdateCheck: "false"
   privacy__useGravatar: "false"
