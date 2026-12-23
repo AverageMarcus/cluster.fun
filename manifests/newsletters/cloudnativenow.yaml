@@ -1,0 +1,193 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cloudnative-now
+  namespace: newsletters
+  annotations:
+    kube-1password: ohtckw6wtvme52hma4inlp72lq
+    kube-1password/vault: Kubernetes
+    kube-1password/secret-text-parse: "true"
+  labels:
+    app.kubernetes.io/name: ghost
+    app.kubernetes.io/instance: cloudnative-now
+    app.kubernetes.io/part-of: cloudnative-now
+type: Opaque
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cloudnative-now
+  namespace: newsletters
+  labels:
+    app.kubernetes.io/name: ghost
+    app.kubernetes.io/instance: cloudnative-now
+    app.kubernetes.io/part-of: cloudnative-now
+data:
+  url: "https://cloudnative.now"
+
+  privacy__useUpdateCheck: "false"
+  privacy__useGravatar: "false"
+
+  database__client: mysql
+  database__connection__charset: utf8mb4
+
+  mail__from: "no-reply@mail.cloudnative.now"
+  mail__transport: SMTP
+  mail__options__service: Mailgun
+  mail__options__host: smtp.eu.mailgun.org
+  mail__options__port: "465"
+  mail__options__secure: "true"
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: cloudnative-now-content
+  namespace: newsletters
+  labels:
+    app.kubernetes.io/name: ghost
+    app.kubernetes.io/instance: cloudnative-now
+    app.kubernetes.io/part-of: cloudnative-now
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+  storageClassName: standard
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloudnative-now
+  namespace: newsletters
+  labels:
+    app.kubernetes.io/name: ghost
+    app.kubernetes.io/instance: cloudnative-now
+    app.kubernetes.io/part-of: cloudnative-now
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: ghost
+      app.kubernetes.io/instance: cloudnative-now
+      app.kubernetes.io/part-of: cloudnative-now
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: ghost
+        app.kubernetes.io/instance: cloudnative-now
+        app.kubernetes.io/part-of: cloudnative-now
+    spec:
+      initContainers:
+        - name: theme-install
+          image: ghcr.io/namelessplanet/cloudnativenow-theme:v0.0.11
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: THEMES_DIR
+              value: /var/lib/ghost/content/themes/
+          volumeMounts:
+            - name: content
+              mountPath: /var/lib/ghost/content
+      containers:
+        - name: ghost
+          image: ghost:6.85.0-alpine
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 2368
+              name: http
+          env:
+            - name: NODE_ENV
+              value: "production"
+          envFrom:
+            - configMapRef:
+                name: cloudnative-now
+            - secretRef:
+                name: cloudnative-now
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: 375m
+              memory: 1024Mi
+          volumeMounts:
+            - name: content
+              mountPath: /var/lib/ghost/content
+      volumes:
+        - name: content
+          persistentVolumeClaim:
+            claimName: ghost-content
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloudnative-now
+  namespace: newsletters
+  labels:
+    app.kubernetes.io/name: ghost
+    app.kubernetes.io/instance: cloudnative-now
+    app.kubernetes.io/part-of: cloudnative-now
+spec:
+  type: ClusterIP
+  ports:
+    - name: http
+      targetPort: http
+      port: 2368
+  selector:
+    app.kubernetes.io/name: ghost
+    app.kubernetes.io/instance: cloudnative-now
+    app.kubernetes.io/part-of: cloudnative-now
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: cloudnative-now
+  namespace: newsletters
+  labels:
+    app.kubernetes.io/name: ghost
+    app.kubernetes.io/instance: cloudnative-now
+    app.kubernetes.io/part-of: cloudnative-now
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - cloudnative.now
+        - www.cloudnative.now
+        - cloudnativenow.cluster.fun # temp during migration
+      secretName: cloudnative-now-tls
+  rules:
+    - host: cloudnative.now
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                cloudnative-now
+                port:
+                  name: http
+    - host: www.cloudnative.now
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                cloudnative-now
+                port:
+                  name: http
+    - host: cloudnativenow.cluster.fun # temp during migration
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                cloudnative-now
+                port:
+                  name: http
