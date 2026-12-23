@@ -39,24 +39,13 @@ data:
   mail__options__port: "465"
   mail__options__secure: "true"
 
-  storage__active: "S3Storage"
-  storage__media__adapter: "S3Storage"
-  storage__media__staticFileURLPrefix: "content/media"
-  storage__files__adapter: "S3Storage"
-  storage__files__staticFileURLPrefix: "content/files"
-  storage__S3Storage__bucket: "cloudnative.now"
-  storage__S3Storage__region: "fr-par"
-  storage__S3Storage__endpoint: "https://s3.fr-par.scw.cloud"
-  storage__S3Storage__cdnUrl: "https://cloudnative.now.s3.fr-par.scw.cloud"
-  storage__S3Storage__multipartUploadThresholdBytes: "52428800"
-  storage__S3Storage__multipartChunkSizeBytes: "10485760"
-  storage__S3Storage__staticFileURLPrefix: "content/images"
-
-
-  urls__image: "https://cloudnativenow.cluster.fun/content/images"
-  urls__media: "https://cloudnativenow.cluster.fun/content/media"
-  urls__files: "https://cloudnativenow.cluster.fun/content/files"
-
+  storage__active: object-store
+  storage__files__adapter: object-store
+  storage__media__adapter: object-store
+  storage__objectStore__endpoint: "https://s3.fr-par.scw.cloud"
+  storage__objectStore__region: "fr-par"
+  storage__objectStore__useSSL: "true"
+  storage__objectStore__bucket: "cloudnative.now"
 
 ---
 apiVersion: v1
@@ -111,6 +100,15 @@ spec:
           volumeMounts:
             - name: themes
               mountPath: /var/lib/ghost/content/themes
+        - name: storage-adapter-install
+          image: ghcr.io/averagemarcus/ghost-object-store-storage-adapter:v1.0.0
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: DEST
+              value: /var/lib/ghost/content/adapters/storage/object-store
+          volumeMounts:
+            - name: storage-adapter
+              mountPath: /var/lib/ghost/content/adapters/storage/object-store
       containers:
         - name: ghost
           image: ghost:6.85.0-alpine
@@ -136,8 +134,12 @@ spec:
           volumeMounts:
             - name: themes
               mountPath: /var/lib/ghost/content/themes
+            - name: storage-adapter
+              mountPath: /var/lib/ghost/content/adapters/storage/object-store
       volumes:
         - name: themes
+          emptyDir: {}
+        - name: storage-adapter
           emptyDir: {}
         - name: content
           persistentVolumeClaim:
