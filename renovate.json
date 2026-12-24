@@ -1,7 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "dependencyDashboard": true,
-  "platformAutomerge": false,
+  "platformAutomerge": true,
   "branchConcurrentLimit": 0,
   "prConcurrentLimit": 0,
   "prHourlyLimit": 0,
@@ -27,6 +27,29 @@
     "managerFilePatterns": ["/manifests/_apps/.+\\.yaml$/"]
   },
   "packageRules": [
+    {
+      "matchPackagePatterns": [
+        "prom/(?:node-exporter|blackbox-exporter|alertmanager|mysqld-exporter)",
+        "ghcr.io/(?:google/cadvisor|jmcgrath207/k8s-ephemeral-storage-metrics|schlagmichdoch/pairdrop|miniflux/miniflux|civilblur/mazanoke|axeleroy/self-host-planning-poker|vert-sh/vert|namelessplanet/(?:url-to-grist|cloudnativenow-theme)|mocdaniel/yay-or-nay)",
+        "quay.io/(?:oauth2-proxy/oauth2-proxy)",
+        "x1unix/go-playground",
+        "gristlabs/grist-oss",
+        "registry.k8s.io/(?:kube-state-metrics/kube-state-metrics|ingress-nginx/(?:controller|kube-webhook-certgen))",
+        "victoriametrics/vmagent",
+        "rg.fr-par.scw.cloud/averagemarcus/(?:base64|blog|bsky-screenshot|cel-tester|civo-versions|cors-proxy|devstats-viewer|feed-fetcher|git-sync|link|marcusnoble|opengraph-image-gen|qr|svg-to-dxf|text-to-dxf)",
+        "alpine"
+      ],
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "automerge": true
+    },
+    {
+      "matchPackageNames": [
+        "outlinewiki/outline",
+        "ghcr.io/mealie-recipes/mealie"
+      ],
+      "matchUpdateTypes": ["patch", "digest"],
+      "automerge": true
+    },
     {
       "matchCurrentValue": "/(latest|full)/",
       "pinDigests": false
