@@ -30,6 +30,8 @@ data:
 
   database__client: mysql
   database__connection__charset: utf8mb4
+  database__connection__pool__min: "5"
+  database__connection__pool__max: "15"
 
   mail__from: "no-reply@mail.cloudnative.now"
   mail__transport: SMTP
