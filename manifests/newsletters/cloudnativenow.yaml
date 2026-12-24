@@ -86,7 +86,7 @@ spec:
     spec:
       initContainers:
         - name: theme-install
-          image: ghcr.io/namelessplanet/cloudnativenow-theme:v0.0.13
+          image: ghcr.io/namelessplanet/cloudnativenow-theme:v0.0.13@sha256:02f28ed3b7ddea394b1d5a1118e58105d570a003f0e77cf0f84834ffc165f45f
           imagePullPolicy: IfNotPresent
           env:
             - name: THEMES_DIR
@@ -96,7 +96,7 @@ spec:
               mountPath: /var/lib/ghost/content/themes
       containers:
         - name: ghost
-          image: ghost:6.85.0-alpine
+          image: ghost:6.85.0-alpine@sha256:da2b390ea846189117828a85531ce9720ae25823e179815c1e2dbe6241945ceb
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 2368
