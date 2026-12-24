@@ -33,7 +33,7 @@ spec:
           restartPolicy: OnFailure
           containers:
           - name: backup-database
-            image: alpine:3
+            image: alpine:3@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
             imagePullPolicy: IfNotPresent
             env:
               - name: DB_PASSWORD
@@ -210,7 +210,7 @@ spec:
           restartPolicy: OnFailure
           containers:
           - name: backup-content
-            image: alpine:3
+            image: alpine:3@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
             imagePullPolicy: IfNotPresent
             env:
               - name: AWS_ACCESS_KEY_ID
