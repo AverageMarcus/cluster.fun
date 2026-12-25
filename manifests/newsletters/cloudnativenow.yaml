@@ -98,7 +98,7 @@ spec:
               mountPath: /var/lib/ghost/content/themes
       containers:
         - name: ghost
-          image: ghost:6.85.0-alpine@sha256:da2b390ea846189117828a85531ce9720ae25823e179815c1e2dbe6241945ceb
+          image: ghost:6.85.1-alpine@sha256:835ae2abd78903126254746aa4ec47e9fb2572d347dd92c29958780f252785b8
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 2368
